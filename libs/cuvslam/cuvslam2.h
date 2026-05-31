@@ -438,6 +438,10 @@ public:
     bool debug_imu_mode = false;
     /// RGBD odometry settings.
     RGBDSettings rgbd_settings;
+    /// Number of visual features to track per frame.
+    /// Higher values improve accuracy at the cost of CPU/GPU time.
+    /// Default: 450. For high-resolution cameras (>1080p), 1000-2000 is recommended.
+    int32_t num_desired_tracks = 450;
   };
 
   // TODO(vikuznetsov): remove when https://gcc.gnu.org/bugzilla/show_bug.cgi?id=88165 is fixed
